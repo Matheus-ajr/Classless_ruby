@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Testev1 Css" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+
+    <%# ---[ Normalize CSS: https://github.com/necolas/normalize.css/ ]--- %>
+    <%# Normaliza alguns estilos, preserva padrões importantes, corrige bugs de alguns navegadores, etc ...  %>
+    <%# Por exemplo, o o <h1> pode ter margens ou fontes diferentes entre navegadores %>
+    <%# Mantenha este descomentado junto com um dos frameworks CSS abaixo %>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/normalize.css">
+
+    <%# ---[ Pico CSS: https://picocss.com/ ]--- %>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
+
+    <%# ---[ MVP CSS: https://andybrewer.github.io/mvp ]--- %>
+    <%# Para usar a configuração do SO para o modo escuro/claro, configure na tag HTML assim: <html color-mode="user"> %>
+    <%# <link rel="stylesheet" href="https://unpkg.com/mvp.css"> %>
+
+    <%# ---[ Chota CSS: https://jenil.github.io/chota/ ]--- %>
+    <%# <link rel="stylesheet" href="https://unpkg.com/chota"> %>
+
+    <%# ---[ Simple CSS: https://simplecss.org/ ]--- %>
+    <%# <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css"> %>
+
+    <%# ---[ Classless CSS: https://classless.de/ ]--- %>
+    <%# <link rel="stylesheet" href="https://classless.de/classless.css"> %>
+
+    <%# ---[ Concrete CSS: https://concrete.style/ ]--- %>
+    <%# <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/concrete.css/3.0.0/concrete.min.css"> %>
+
+    <%# ---[ Almond CSS: https://alvaromontoro.github.io/almond.css/demo/ ]--- %>
+    <%# <link rel="stylesheet" href="https://unpkg.com/almond.css@latest/dist/almond.min.css" /> %>
+
+    <%# ---[ Vanilla CSS: https://vanillaframework.io/ ]--- %>
+    <%# <link rel="stylesheet" href="https://assets.ubuntu.com/v1/vanilla-framework-version-4.18.3.min.css" /> %>
+
+    <%# ---[ Picnic CSS: https://picnicss.com/ ]--- %>
+    <%# <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/picnic"> %>
+
+    <%# ---[ YACCK - Yet Another Classless CSS Kit: https://sphars.github.io/yacck/ ]--- %>
+    <%# <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sphars/yacck/yacck.min.css"> %>
+
+    <%# ---[ Sakura CSS: https://oxal.org/projects/sakura/ ]--- %>
+    <%# <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sakura.css/css/sakura.css">
+    <link rel="stylesheet" href="https://unpkg.com/sakura.css/css/sakura.css" media="screen" />
+    <link rel="stylesheet" href="https://unpkg.com/sakura.css/css/sakura-dark.css" media="screen and (prefers-color-scheme: dark)" /> %>
+
+    <%# ---[ Bamboo CSS: https://rilwis.github.io/bamboo/demo/ ]--- %>
+    <%# <link rel="stylesheet" href="https://unpkg.com/bamboo.css"> %>
+  </head>
+
+  <body>
+      <div>
+      <%= link_to "HTM de Teste 1", pages_html_test_1_path %> /
+      <%= link_to "HTM de Teste 2", pages_html_test_2_path %> /
+      <%= link_to "HTM de Teste 3", pages_html_test_3_path %> /
+      <%= link_to "HTM de Teste 4", pages_html_test_4_path %>
+    </div>
+
+
+
+    <%= yield %>
+  </body>
+</html>
